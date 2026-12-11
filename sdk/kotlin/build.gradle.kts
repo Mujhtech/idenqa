@@ -1,7 +1,7 @@
 buildscript {
     dependencies {
         // Use the repository-selected compiler with AGP's built-in Kotlin support.
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
 
         // Patch AGP's existing tooling graph without changing SDK runtime resolution.
         constraints {
