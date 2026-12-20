@@ -17,11 +17,11 @@ android {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.21")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
     api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("com.squareup.moshi:moshi:1.15.2")
-    implementation("com.google.mediapipe:tasks-vision:1.2.3")
+    implementation("com.google.mediapipe:tasks-vision:1.3.0")
     // MediaPipe's published POM requests older vulnerable transitive versions.
     implementation("com.google.guava:guava:33.8.0-android")
     implementation("com.google.protobuf:protobuf-javalite:4.36.2")

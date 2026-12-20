@@ -10,4 +10,5 @@ minimumReleaseAgeExclude:
 overrides:
   brace-expansion: 2.1.7
   js-yaml: ^4.3.2
+  "semver@>=7.0.0 <7.8.6": 7.8.6
   source-map-js: 1.2.2

@@ -71,15 +71,17 @@ The initial implementation uses **manual constructor injection**.
 
 ### 2.4 Go toolchain
 
-The project standardises on **Go 1.27.4**.
+The project standardises on **Go 1.27.5**.
 
 The root module and each Go submodule use:
 
 ```go.mod
-go 1.27.4
+go 1.27.5
 ```
 
 The exact patch version is also pinned in CI, development containers, and release images. The `go` directive establishes the minimum module language/toolchain requirement; reproducible build environments enforce the exact patch version.
+
+On 20 December 2026, the user selected **Go 1.27.5** for Core after the [Dependabot security check](https://github.com/Mujhtech/idenqa/actions/runs/50408455416) found six reachable standard-library vulnerabilities on Go 1.27.4. The [Go 1.27.5 release](https://go.dev/doc/devel/release#go1.27.5) fixes the findings in HTTP, MIME multipart and JSON. All Core modules, the workspace, CI and the release-image builder use the approved patch. The verified `golang:1.27.5-bookworm` image index digest is `sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e` and includes amd64 and arm64. The root dependency graph also pins [`golang.org/x/net` v0.64.0](https://go.googlesource.com/net/+/refs/tags/v0.64.0), which fixes the reachable module finding [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051).
 
 **Selected security patch update — 14 November 2026:** the user explicitly selected Go 1.27.4 for Core after the PR dependency scan found reachable `net/http` under [GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859), an HTTP/1 server crash involving `MaxBytesReader`. The [official Go release history](https://go.dev/doc/devel/release#go1.27.4) identifies 1.27.4 as a security release. Update every Core module, workspace, CI pin and release-image toolchain together, with a verified multi-architecture image digest; require formatting, generation, module integrity, race tests, vet, lint, vulnerability checks, builds and PostgreSQL/SDK conformance before merging. This supersedes the Core toolchain minimum in the historical updates below. The decision is scoped to Core; it does not change a commercial repository's toolchain or grant deployment acceptance.
 
@@ -1802,7 +1804,7 @@ This structure is accepted when:
 - Requested assurance cannot be achieved from expired sources, uploaded evidence with inadequate acquisition provenance, evaluation-only models or correlated roots counted independently. Fresh verified commits recheck the immutable pin and source age; exact committed replay remains stable after expiry.
 - Decision context preserves applicable identity ancestry, evidence/attempt/signal references, accepted review findings, authority/region context and exact profile/configuration/runtime/policy/evaluator provenance through review, correction, recapture, export and reproduction, while legacy canonical bytes remain unchanged.
 
-- The public core builds with Go 1.27.4 without a commercial repository.
+- The public core builds with Go 1.27.5 without a commercial repository.
 - The core, SDKs, capture packages, contracts, conformance suites, and bundled examples carry Apache-2.0 licensing and pass the dependency-licence policy check.
 - `api`, `worker`, `evidence`, `adapter-runner`, `model-runner`, and `idenqa` entry points contain only composition and process lifecycle code.
 - Domain packages compile without HTTP router, SQL driver, task-library, telemetry SDK, or cloud SDK imports.

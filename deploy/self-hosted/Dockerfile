@@ -12,11 +12,11 @@
 # Build from the repository root:
 #   docker build -f deploy/self-hosted/Dockerfile -t idenqa-core:dev .
 
-ARG GO_TOOLCHAIN=1.27.4
+ARG GO_TOOLCHAIN=1.27.5
 ARG NODE_VERSION=22.23.2
 ARG PYTHON_VERSION=3.13
 
-FROM golang:${GO_TOOLCHAIN}-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build
+FROM golang:${GO_TOOLCHAIN}-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS build
 
 ARG VERSION=dev
 ARG COMMIT=unknown
