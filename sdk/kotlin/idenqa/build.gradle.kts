@@ -24,7 +24,7 @@ dependencies {
     implementation("com.google.mediapipe:tasks-vision:1.3.0")
     // MediaPipe's published POM requests older vulnerable transitive versions.
     implementation("com.google.guava:guava:33.8.0-android")
-    implementation("com.google.protobuf:protobuf-javalite:4.36.2")
+    implementation("com.google.protobuf:protobuf-javalite:4.37.1")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.3.21")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
 }
