@@ -34,7 +34,7 @@ dependencies {
 configurations.configureEach {
     resolutionStrategy {
         force(
-            "org.jetbrains.kotlin:kotlin-test:2.4.21",
+            "org.jetbrains.kotlin:kotlin-test:2.5.0",
             "org.jetbrains.kotlin:kotlin-test-junit:2.3.21",
         )
     }
